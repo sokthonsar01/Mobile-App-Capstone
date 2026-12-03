@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -23,6 +24,7 @@ class ApplicationSubmittedScreen extends StatefulWidget {
 
 class _ApplicationSubmittedScreenState extends State<ApplicationSubmittedScreen>
     with SingleTickerProviderStateMixin {
+  Timer? _startTimer;
   late final AnimationController _controller;
   late final Animation<double> _scaleAnimation;
   late final Animation<double> _circleAnimation;
@@ -100,7 +102,8 @@ class _ApplicationSubmittedScreenState extends State<ApplicationSubmittedScreen>
         void onRouteComplete(AnimationStatus status) {
           if (status == AnimationStatus.completed) {
             routeAnimation.removeStatusListener(onRouteComplete);
-            Future.delayed(const Duration(milliseconds: 240), () {
+            _startTimer?.cancel();
+            _startTimer = Timer(const Duration(milliseconds: 240), () {
               if (mounted) _controller.forward();
             });
           }
@@ -108,7 +111,8 @@ class _ApplicationSubmittedScreenState extends State<ApplicationSubmittedScreen>
 
         routeAnimation.addStatusListener(onRouteComplete);
       } else {
-        Future.delayed(const Duration(milliseconds: 380), () {
+        _startTimer?.cancel();
+        _startTimer = Timer(const Duration(milliseconds: 380), () {
           if (mounted) _controller.forward();
         });
       }
@@ -117,6 +121,7 @@ class _ApplicationSubmittedScreenState extends State<ApplicationSubmittedScreen>
 
   @override
   void dispose() {
+    _startTimer?.cancel();
     _controller.dispose();
     super.dispose();
   }

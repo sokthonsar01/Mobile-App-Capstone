@@ -23,14 +23,16 @@ void main() {
           home: ApplicationTrackerScreen(),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(const Duration(milliseconds: 300));
 
       // 3. Find and tap the "View Internship" button on the first application card
       final viewInternshipButton = find.text('View Internship').first;
       expect(viewInternshipButton, findsOneWidget);
 
       await tester.tap(viewInternshipButton);
-      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 500));
 
       // 4. Verify the internship details bottom sheet is opened
       expect(find.text('About the Internship'), findsOneWidget);
